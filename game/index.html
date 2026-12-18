@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Midnight Menu — spirit-chef card duels</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <!-- TITLE -->
+  <section id="title" class="screen"><div class="inner">
+    <h1>The Midnight Menu</h1>
+    <div class="sub">Spirit-chef card duels on the floating night market · 5 nights · 44 cards · one crown</div>
+    <div class="row">
+      <div class="col panel"><h3>HOW A DUEL WORKS</h3>
+        <p>Each round your rival secretly commits cards to <b>3 market stalls</b>. You spend
+        <b>steam</b> to play your hand into the stalls, then <b>SERVE!</b> — higher total wins the
+        stall and deals the difference as damage. First kitchen to 0 life closes.</p>
+        <p style="margin-top:6px">Four flavours duel on a <b>counter wheel</b> (+2 per countering card),
+        stalls favour a flavour, and nightly conditions — Festival Rush, Rain Squall, Incense Haze —
+        bend every round.</p></div>
+      <div class="col panel"><h3>COMBOS &amp; TRICKS</h3>
+        <ul>
+          <li><b>Banquet</b> — same flavour, +2 per extra card</li>
+          <li><b>Tasting Sequence</b> — powers in a run of 3+, +4</li>
+          <li><b>Matched Pair</b> +2 · <b>Full Menu</b> (3 flavours) +3</li>
+          <li>STRIKE, MEND, GLIMPSE, HEX, GUARD, FEAST abilities</li>
+          <li>Rivals <b>read your last menu</b> and counter it — the intent panel tells you how</li>
+          <li><b>Hint (T)</b> searches every legal line and shows the best</li>
+        </ul></div>
+      <div class="col panel"><h3>THE CAMPAIGN</h3>
+        <p>Five nights, five rival chefs, rising life and cunning. Win a night to draft a
+        <b>boon</b> (Dragon Bellows, Moonsteel Knife…) and a <b>new card</b> for your deck.
+        Beat Duchess Longbeak on Night 5 to take the market crown.</p>
+        <p style="margin-top:6px">You are <b>Mina</b>, apprentice of the floating market.
+        Your deck is drawn from a 44-card pool of spirit chefs.</p></div>
+    </div>
+    <div class="rival-strip" id="rivalStrip"></div>
+    <div class="cta">
+      <button class="btn" id="startBtn">OPEN THE MARKET ⏎</button>
+      <button class="btn ghost" id="rulesBtn" style="font-size:17px;padding:12px 24px">RULES (H)</button>
+      <span class="keys">Click / drag cards · <kbd>1</kbd>–<kbd>8</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> stalls ·
+      <kbd>Space</kbd> serve · <kbd>T</kbd> hint · <kbd>Z</kbd> undo · <kbd>M</kbd> sound</span>
+    </div>
+  </div></section>
+  <!-- TABLE -->
+  <section id="table" class="screen"><div class="grid">
+    <div class="topbar">
+      <div class="fighter panel" id="rivalFighter"></div>
+      <div class="rival-hand panel" id="rivalHand"></div>
+      <div class="log panel" id="logBox"></div>
+      <div class="roundbox panel" id="roundBox"></div>
+    </div>
+    <div class="mid">
+      <div class="lanes" id="lanes"></div>
+      <div class="rail">
+        <div class="intent panel" id="intentBox"></div>
+        <div class="wheel panel" id="wheelBox"></div>
+        <div class="combos panel" id="comboBox"></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="fighter panel" id="playerFighter"></div>
+      <div class="hand" id="hand"></div>
+      <div class="actions panel">
+        <div id="deckBox" style="text-align:center"></div>
+        <div class="row">
+          <button class="btn ghost" id="hintBtn">HINT <kbd>T</kbd></button>
+          <button class="btn ghost" id="undoBtn">UNDO <kbd>Z</kbd></button>
+        </div>
+        <button class="btn" id="serveBtn">SERVE! ⏎</button>
+        <small>Click or <kbd>1</kbd>–<kbd>8</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> stall · drag works<br>
+        <kbd>H</kbd> rules · <kbd>M</kbd> sound</small>
+      </div>
+    </div>
+  </div>
+  <div class="hintbar" id="hintBar"></div>
+  <div class="banner" id="banner"></div>
+  </section>
+  <!-- END / DRAFT -->
+  <section id="end" class="screen"></section>
+  <!-- RULES -->
+  <section id="rules" class="screen"><div class="panel">
+    <h2>THE MIDNIGHT MENU — RULES</h2>
+    <p><b>Goal.</b> Reduce the rival chef's life to 0 before yours reaches 0, across 5 campaign nights.</p>
+    <ul>
+      <li>Each round the rival secretly commits up to 4 cards to the 3 stalls (Wok Row, Steam Dock, Moon Terrace). The intent panel reports the real commit: how many, heaviest stall, and how the rival read your last round.</li>
+      <li>You gain steam each round (4, then +1, cap 8). Play cards from your hand into stalls paying their cost (top-left). Power is top-right.</li>
+      <li>Press SERVE: hidden cards flip. Each stall compares totals; the winner deals the margin as damage. Abilities then fire (STRIKE, MEND, GUARD…).</li>
+      <li><b>Counter wheel (+2 each):</b> Ember beats Verdant, Verdant beats Umbral, Umbral beats Brine, Brine beats Ember.</li>
+      <li><b>Combos per stall:</b> Banquet (same flavour +2/extra), Tasting Sequence (run of 3+ powers +4), Matched Pair (+2), Full Menu (3 flavours +3). A stall's favourite flavour scores +1 per card, and the nightly condition bends scoring further.</li>
+      <li>GLIMPSE flips a hidden rival card face up when played. HINT (T) searches every legal assignment of your hand and shows the best line; press T again to play it. UNDO (Z) takes back your last card.</li>
+      <li>Win a night: draft 1 of 3 boons and 1 of 3 cards. Lose, and the market closes — run it again.</li>
+    </ul>
+    <p style="margin-top:10px">Controls: click/drag, 1–8 pick, Q/W/E stalls, Space serve, T hint, Z undo, H rules, M sound. Press H to close.</p>
+  </div></section>
+</div></div>
+<script src="cards.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
